@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ЛР5 — часть 1" id="lab5-part1">
+    <mxGraphModel page="1" pageWidth="1200" pageHeight="675" grid="0" dx="1200" dy="675">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Лабораторная №5 · Amazon RDS for PostgreSQL" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#ffffff;fontColor=#0f172a;fontFamily=Arial;fontSize=31;align=left;verticalAlign=top;spacingTop=10;spacingLeft=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="22" width="1100" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="VPC timecapsule-dev-vpc · eu-central-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#f5f8fc;strokeColor=#7891aa;fontColor=#1e3a54;fontFamily=Arial;fontSize=23;align=left;verticalAlign=top;spacingTop=10;spacingLeft=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="92" width="1140" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="private-a · eu-central-1a" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#e8f2fb;strokeColor=#9ebcda;fontColor=#234967;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;spacingTop=10;spacingLeft=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="180" width="365" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="private-b · eu-central-1b" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#e8f2fb;strokeColor=#9ebcda;fontColor=#234967;fontFamily=Arial;fontSize=18;align=left;verticalAlign=top;spacingTop=10;spacingLeft=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="767" y="180" width="365" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" value="EC2 lab5-web-server&#10;lab5-web-sg&#10;SSH через bastion" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#fff3df;strokeColor=#cf9241;fontColor=#753f09;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="61" y="241" width="218" height="123" as="geometry" />
+        </mxCell>
+        <mxCell id="primary" value="lab5-db&#10;PostgreSQL · db.t4g.micro&#10;Чтение и запись" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#4c80af;fontColor=#173957;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="251" width="250" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="replica" value="lab5-db-replica&#10;PostgreSQL · db.t4g.micro&#10;Только чтение" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#4c80af;fontColor=#173957;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="823" y="251" width="252" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="restore" value="lab5-db-restore&#10;Временная копия PITR&#10;2 декабря · 10:44:37 UTC" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#eaf8ee;strokeColor=#65a579;fontColor=#255c38;fontFamily=Arial;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="435" width="250" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="lab5-db-subnets охватывает обе приватные подсети.&#10;lab5-rds-sg · входящий TCP 5432 только от lab5-web-sg.&#10;Все экземпляры RDS без публичного доступа." style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fillColor=#e8f2fb;strokeColor=#e8f2fb;fontColor=#25445f;fontFamily=Arial;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="789" y="436" width="319" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="tcp" value="TCP 5432" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#486581;strokeWidth=2;fontSize=13;labelBackgroundColor=#f5f8fc;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="ec2" target="primary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rep" value="WAL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#486581;strokeWidth=2;fontSize=13;labelBackgroundColor=#f5f8fc;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="primary" target="replica">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pitr" value="Резервные копии + WAL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#486581;strokeWidth=2;fontSize=13;labelBackgroundColor=#f5f8fc;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;" edge="1" parent="1" source="primary" target="restore">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
