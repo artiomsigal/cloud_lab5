@@ -9,7 +9,7 @@
 
 ![Схема размещения PostgreSQL](architecture.png)
 
-![Редактируемая схема Draw.io](architecture.drawio)
+[Редактируемая схема Draw.io](architecture.drawio)
 
 В консоли AWS подтверждены VPC `timecapsule-dev-vpc` и приватные подсети ЛР3. Перед запуском проверены квоты региона. Для EC2 On-Demand Standard использовалось 4 из 32 vCPU, для RDS — 0 из 40 экземпляров. Ресурсы Части 1 получают префикс `lab5-` и тег `Lab=lab5`.
 
@@ -26,7 +26,7 @@
 
 **Почему правило с Security Group удобнее IP?** Правило распространяется на допустимые сетевые интерфейсы, связанные с группой. Замена EC2 или его приватного IP не требует переписывать допуск к RDS, если новый интерфейс включён в ту же группу.
 
-**Зачем две подсети?** Группа RDS должна покрывать как минимум две зоны региона. Основной экземпляр в этой работе занимает одну зону, а вторая подсеть позволяет разместить реплику отдельно. ![Документация AWS про RDS в VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
+**Зачем две подсети?** Группа RDS должна покрывать как минимум две зоны региона. Основной экземпляр в этой работе занимает одну зону, а вторая подсеть позволяет разместить реплику отдельно. [Документация AWS про RDS в VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)
 
 ## 2. Создание RDS
 
@@ -42,7 +42,7 @@
 
 **Почему выбрана зона a?** Её задаёт условие для основного экземпляра. Зона b остаётся для реплики. При этом основной экземпляр работает в режиме Single-AZ.
 
-**От чего защищает deletion protection?** Она блокирует удаление экземпляра через RDS, пока функция включена. SQL-команды, в том числе `DELETE`, обрабатываются PostgreSQL независимо от настройки. ![Удаление экземпляра RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html)
+**От чего защищает deletion protection?** Она блокирует удаление экземпляра через RDS, пока функция включена. SQL-команды, в том числе `DELETE`, обрабатываются PostgreSQL независимо от настройки. [Удаление экземпляра RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DeleteInstance.html)
 
 ## 3. Подключение и учебная таблица
 
@@ -96,7 +96,7 @@ INSERT INTO notes (body) VALUES ('fourth');
 
 Основная база вернула `false`, реплика — `true`. Первая выборка реплики вернула `first`, `second` и `third`. Попытка `INSERT` на реплике завершилась ошибкой `cannot execute INSERT in a read-only transaction`. После записи `fourth` на основной базе повторная выборка реплики вернула все четыре строки. С вкладки Monitoring открыт исходный график CloudWatch. При периоде 1 минута статистика Average около 10:45 UTC показывала отставание примерно 8–9 секунд.
 
-**Почему INSERT должен завершиться ошибкой?** Реплика применяет журнал основной базы и обслуживает запросы чтения. Запись в таблицу в режиме recovery запрещена. **Чем это отличается от Multi-AZ?** Обычная read replica асинхронна и имеет свой endpoint для чтения. Резервный экземпляр в конфигурации Multi-AZ DB instance синхронно получает изменения, служит для автоматического переключения при отказе и не обслуживает клиентские чтения. ![Реплики RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html), ![Конфигурации Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
+**Почему INSERT должен завершиться ошибкой?** Реплика применяет журнал основной базы и обслуживает запросы чтения. Запись в таблицу в режиме recovery запрещена. **Чем это отличается от Multi-AZ?** Обычная read replica асинхронна и имеет свой endpoint для чтения. Резервный экземпляр в конфигурации Multi-AZ DB instance синхронно получает изменения, служит для автоматического переключения при отказе и не обслуживает клиентские чтения. [Реплики RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html), [Конфигурации Multi-AZ](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 
 ![Реплика в eu-central-1b](screenshots/task4-replica.png) 
 ![SQL на реплике и отказ записи](screenshots/task4-replica-sql.png) 
@@ -113,7 +113,7 @@ INSERT INTO notes (body) VALUES ('fourth');
 5. Восстановленная копия удалена без финального снимка и без сохранения автоматических резервных копий.
 
 **Почему реплика не спасает данные?** Она воспроизводит подтверждённый `DELETE` из журнала, поэтому строки исчезают и на ней. **Почему восстановление создаёт новую базу?** RDS применяет журналы до заданного времени в отдельном экземпляре. Исходный экземпляр остаётся доступным для сравнения, а восстановленные данные можно проверить перед переносом. 
-![Восстановление RDS на заданный момент](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html)
+[Восстановление RDS на заданный момент](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html)
 
 ![Четыре строки и время UTC](screenshots/task5-before-delete.png) 
 ![Удаление четырёх строк](screenshots/task5-after-delete.png) 
